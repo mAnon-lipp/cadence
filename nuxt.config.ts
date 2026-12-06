@@ -18,6 +18,8 @@ export default defineNuxtConfig({
   runtimeConfig: {
     geminiApiKey: process.env.GEMINI_API_KEY,
     apifyApiToken: process.env.APIFY_API_TOKEN,
+    googleSheetUrl: process.env.GOOGLE_SHEET_URL,
+    googleSheetToken: process.env.GOOGLE_SHEET_TOKEN,
   },
 
 

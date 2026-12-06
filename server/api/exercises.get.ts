@@ -1,29 +1,30 @@
-import { INITIAL_EXERCISES } from '~/data/exercises';
-import { prisma } from '../utils/prisma';
+import { INITIAL_EXERCISES } from '../../app/data/exercises';
 
 export default defineEventHandler(async () => {
-  const count = await prisma.exercise.count();
+  const { exercises } = await fetchSheetData();
 
-  // Seed automatique au tout premier lancement
-  if (count === 0) {
-    await prisma.exercise.createMany({
-      data: INITIAL_EXERCISES.map((ex) => ({
-        name: ex.name,
-        category: ex.category,
-        backSafety: ex.backSafety,
-        cue: ex.cue,
-        bpmMin: ex.idealBpmRange[0],
-        bpmMax: ex.idealBpmRange[1],
-        upBeats: ex.pattern.upBeats,
-        holdBeats: ex.pattern.holdBeats,
-        downBeats: ex.pattern.downBeats,
-        cycles: ex.cycles,
-        sourceUrl: ex.sourceUrl ?? null,
-      })),
-    });
+  // Seed automatique au tout premier lancement si le Sheet est vide
+  if (!exercises || exercises.length === 0) {
+    const initialRows = INITIAL_EXERCISES.map((ex) => ({
+      id: ex.id,
+      name: ex.name,
+      category: ex.category,
+      backSafety: ex.backSafety,
+      cue: ex.cue,
+      steps: ex.steps ?? [],
+      bpmMin: ex.idealBpmRange[0],
+      bpmMax: ex.idealBpmRange[1],
+      upBeats: ex.pattern.upBeats,
+      holdBeats: ex.pattern.holdBeats,
+      downBeats: ex.pattern.downBeats,
+      cycles: ex.cycles,
+      sourceUrl: ex.sourceUrl ?? null,
+      createdAt: new Date().toISOString(),
+    }));
+
+    await appendSheetRows('Exercises', initialRows);
+    return initialRows;
   }
 
-  return prisma.exercise.findMany({
-    orderBy: { createdAt: 'desc' },
-  });
+  return exercises.reverse();
 });
