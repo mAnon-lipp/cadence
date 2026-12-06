@@ -179,7 +179,11 @@ Extrais CHAQUE exercice distinct en français.
 - "category" : "decompression", "mobilite", "souplesse", "renfo", ou "inspi"
 - "backSafety" : "safe" ou "moderate"
 - "cue" : mémo ultra-court (1 phrase)
-- "steps" : tableau de 3 repères précis (1. Installation, 2. Mouvement & souffle, 3. Sécurité dos)
+- "steps" : tableau de 3 consignes détaillées, rédigées en phrases complètes et directement compréhensibles sans démonstration. (1. Installation, 2. Mouvement & souffle, 3. Sécurité dos)
+  1. Installation : 1 à 2 phrases précises, décrivant la position de départ et les appuis. Indique concrètement l'orientation du corps et le placement des pieds, genoux, mains et bassin selon l'exercice, avec des repères d'alignement utiles (par exemple genou au-dessus de la cheville). Précise le côté de départ si nécessaire ; ne laisse pas implicite une étape importante pour prendre la posture.
+  2. Mouvement & souffle : 1 à 2 phrases décrivant le mouvement lent, son amplitude et quand inspirer ou expirer.
+  3. Sécurité dos : 1 à 2 phrases indiquant comment protéger le dos, quelles compensations éviter et comment stabiliser ou adapter la posture.
+  Chaque étape doit être une consigne concrète, pas un intitulé ni un fragment court. Pour un exercice bilatéral, précise comment changer de côté. Appuie-toi sur les éléments observables ou la légende et n'invente pas de détails incertains.
 - "bpmMin": 70, "bpmMax": 95, "upBeats": 4, "holdBeats": 2, "downBeats": 4, "cycles": 6.
 ${caption ? `Légende : "${caption}"` : ''}`;
 

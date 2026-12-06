@@ -38,13 +38,15 @@ Pour chaque exercice ci-dessous, réponds UNIQUEMENT avec un JSON valide de cett
       "index": 0,
       "cue": "Mémo ultra-court (1 phrase max)",
       "steps": [
-        "Installation précise (mains, pieds, bassin)",
-        "Mouvement lent et respiration (quand inspirer/expirer)",
-        "Sécurité dos (comment protéger les lombaires)"
+        "Installation détaillée en 1 à 2 phrases : décris concrètement la position de départ, l'orientation du corps, le placement des pieds, genoux, mains et bassin, ainsi que les appuis utiles. Donne des repères précis d'alignement (par exemple genou au-dessus de la cheville) et précise le côté si nécessaire.",
+        "Déroulement détaillé en 1 à 2 phrases : décris le mouvement lent, son amplitude et la coordination avec l'inspiration ou l'expiration.",
+        "Sécurité en 1 à 2 phrases : indique comment protéger le dos, les compensations à éviter et comment adapter ou stabiliser la posture."
       ]
     }
   ]
 }
+
+Chaque étape doit être une consigne directement compréhensible et assez détaillée pour être suivie sans démonstration. Écris des phrases complètes et concrètes, pas des intitulés ou des fragments courts. L'installation doit être la plus précise : indique où placer chaque partie du corps et comment prendre ses appuis, sans laisser de position importante implicite. Pour un exercice à faire des deux côtés, indique clairement le côté de départ et comment changer de côté. N'invente pas de détails que le nom ou la description de l'exercice ne permettent pas de déterminer.
 
 Exercices :
 ${JSON.stringify(indexedList)}`;
