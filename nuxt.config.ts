@@ -45,9 +45,32 @@ export default defineNuxtConfig({
       background_color: '#302532',
       display: 'standalone',
       orientation: 'portrait',
+      start_url: '/',
+      icons: [
+        {
+          src: '/logos-dos-192.png',
+          sizes: '192x192',
+          type: 'image/png',
+        },
+        {
+          src: '/logos-dos-512.png',
+          sizes: '512x512',
+          type: 'image/png',
+          purpose: 'any maskable',
+        },
+      ],
+      share_target: {
+        action: '/',
+        method: 'GET',
+        params: {
+          title: 'title',
+          text: 'text',
+          url: 'url',
+        },
+      },
     },
     workbox: {
-      navigateFallback: null,
+      navigateFallback: undefined,
       globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
     },
     devOptions: {
