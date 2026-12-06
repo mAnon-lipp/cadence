@@ -51,11 +51,18 @@ const stepTitles = ['Installation', 'Mouvement & souffle', 'Sécurité dos'];
 const toggleExpand = (id: string) => {
   expandedId.value = expandedId.value === id ? null : id;
 };
+const enrichError = ref<string | null>(null);
 
 const handleEnrichAll = async () => {
   isEnriching.value = true;
+  enrichError.value = null;
   try {
-    await enrichAllExercises();
+    const res = await enrichAllExercises();
+    if (res.updated === 0) {
+      enrichError.value = 'Aucun exercice mis à jour (vérifie la console ou les logs Vercel).';
+    }
+  } catch (err: any) {
+    enrichError.value = err?.data?.statusMessage || err?.message || 'Erreur lors de la génération.';
   } finally {
     isEnriching.value = false;
   }
@@ -177,6 +184,9 @@ const resetAndCloseModal = () => {
       highlight
       class="flex items-center justify-between gap-3 !p-3.5"
     >
+    <p v-if="enrichError" class="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3">
+        {{ enrichError }}
+    </p>
       <div class="space-y-0.5">
         <p class="text-xs font-semibold text-white">Postures détaillées disponibles</p>
         <p class="text-[11px] text-slate-300">
