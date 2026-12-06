@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { X, Pause, Play, SkipForward, CheckCircle2 } from '@lucide/vue';
+import { Pause, Play, SkipForward, CheckCircle2 } from '@lucide/vue';
 import type { BackFeeling } from '~/composables/useCadenceStore';
 
 definePageMeta({ layout: false });
@@ -86,23 +86,8 @@ const handleSaveAndExit = async () => {
 </script>
 
 <template>
-  <div class="min-h-screen flex flex-col justify-between max-w-md mx-auto px-5 py-6">
-    <!-- Top Bar : Quitter + Radar Audio -->
-    <div class="space-y-3">
-      <div class="flex items-center justify-between">
-        <button
-          @click="router.push('/')"
-          class="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white"
-        >
-          <X class="w-4 h-4" />
-          <span>Quitter</span>
-        </button>
-
-        <span v-if="!isFinished && currentExercise" class="text-xs font-medium text-slate-400">
-          Mouvement {{ currentIndex + 1 }} / {{ plan.exercises.length }} • Rép. {{ engine.currentCycle.value }}/{{ currentExercise.cycles }}
-        </span>
-      </div>
-
+  <div class="flex min-h-[100dvh] flex-col justify-between max-w-md mx-auto px-7 py-8">
+    <div class="flex items-center justify-between gap-3">
       <SessionAudioRadarBadge
         v-if="!isFinished"
         :is-listening="isListening"
@@ -115,32 +100,39 @@ const handleSaveAndExit = async () => {
 
     <!-- État 1 : Séance en cours -->
     <template v-if="!isFinished && currentExercise">
-      <SessionBreathingRing
-        :phase="engine.currentPhase.value"
-        :phase-label="engine.phaseLabel.value"
-        :phase-progress="engine.phaseProgress.value"
-        :beat-in-phase="engine.beatInPhase.value"
-        :total-beats-in-phase="engine.totalBeatsInPhase.value"
-        :bass-energy="bassEnergy"
-      />
+      <div class="my-auto">
+        <SessionBreathingRing
+          :phase="engine.currentPhase.value"
+          :phase-label="engine.phaseLabel.value"
+          :phase-progress="engine.phaseProgress.value"
+          :beat-in-phase="engine.beatInPhase.value"
+          :total-beats-in-phase="engine.totalBeatsInPhase.value"
+          :bass-energy="bassEnergy"
+        />
+        <p class="mt-6 text-center text-sm text-[var(--text-muted)]">
+          <span :class="engine.currentPhase.value === 'up' ? 'text-[var(--accent-primary)]' : ''">Monter {{ currentExercise.pattern.upBeats }}</span>
+          · <span :class="engine.currentPhase.value === 'hold' ? 'text-[var(--accent-primary)]' : ''">Tenir {{ currentExercise.pattern.holdBeats }}</span>
+          · <span :class="engine.currentPhase.value === 'down' ? 'text-[var(--accent-primary)]' : ''">Relâcher {{ currentExercise.pattern.downBeats }}</span>
+        </p>
+      </div>
 
-      <!-- Consignes Dos & Contrôles au pouce -->
-      <div class="space-y-4">
-        <UiAppCard class="space-y-1.5 text-center">
-          <h1 class="text-lg font-bold text-white">{{ currentExercise.name }}</h1>
-          <p class="text-xs text-slate-300 leading-relaxed">{{ currentExercise.cue }}</p>
-        </UiAppCard>
-
+      <div class="space-y-5 pb-2 text-center">
+        <div class="space-y-2">
+          <p class="text-sm text-[var(--accent-soft)]">
+            {{ currentExercise.backSafety === 'safe' ? '100 % safe dos' : 'Dos modéré' }}
+          </p>
+          <h1 class="text-[1.6rem] font-normal leading-snug text-[var(--text-primary)]">{{ currentExercise.name }}</h1>
+          <p class="text-sm leading-relaxed text-[var(--text-muted)]">{{ currentExercise.cue }}</p>
+        </div>
         <div class="grid grid-cols-2 gap-3">
-          <UiAppButton variant="secondary" @click="engine.togglePause()">
+          <UiAppButton variant="secondary" class="!rounded-full !border-white/20 !bg-transparent !py-3.5 !text-[var(--text-muted)]" @click="goNextExercise()">
+            <SkipForward class="w-4 h-4" />
+            <span>Passer (trop dur)</span>
+          </UiAppButton>
+          <UiAppButton variant="primary" class="!rounded-full !py-3.5 !font-normal" @click="engine.togglePause()">
             <Pause v-if="engine.isPlaying.value" class="w-4 h-4" />
             <Play v-else class="w-4 h-4" />
             <span>{{ engine.isPlaying.value ? 'Pause' : 'Reprendre' }}</span>
-          </UiAppButton>
-
-          <UiAppButton variant="ghost" @click="goNextExercise()">
-            <SkipForward class="w-4 h-4" />
-            <span>Passer (trop dur)</span>
           </UiAppButton>
         </div>
       </div>

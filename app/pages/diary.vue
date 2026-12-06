@@ -1,26 +1,26 @@
 <script setup lang="ts">
 const { activities, monthlyStats } = useCadenceStore();
+const monthTitle = new Intl.DateTimeFormat('fr-FR', { month: 'long' }).format(new Date());
 </script>
 
 <template>
-  <div class="space-y-6">
+  <div class="space-y-8">
     <header class="space-y-1">
-      <p class="text-xs uppercase tracking-widest text-slate-400">Ton parcours</p>
-      <h1 class="text-2xl font-bold text-white tracking-tight">
-        {{ monthlyStats.totalSessions }} moment{{ monthlyStats.totalSessions > 1 ? 's' : '' }} pour toi ce mois-ci
-      </h1>
+      <p class="text-sm capitalize text-[var(--text-muted)]">{{ monthTitle }}</p>
+      <div class="flex items-baseline gap-3">
+        <span class="text-[4.5rem] font-light leading-none text-[var(--accent-primary)]">{{ monthlyStats.totalSessions }}</span>
+        <h1 class="text-xl font-normal text-[var(--text-primary)]">moments pour toi</h1>
+      </div>
     </header>
 
     <DiaryMonthlyGrid :activities="activities" />
 
-    <section class="space-y-3">
-      <h2 class="text-xs font-semibold uppercase tracking-wider text-slate-400">Journal récent</h2>
-
-      <div v-if="activities.length === 0" class="text-center py-8 text-xs text-slate-400">
+    <section>
+      <div v-if="activities.length === 0" class="py-8 text-sm text-[var(--text-muted)]">
         Aucun moment enregistré pour l'instant — commence par une routine de 3 min ou note une marche.
       </div>
 
-      <div v-else class="space-y-2.5">
+      <div v-else>
         <DiaryActivityItem v-for="item in activities" :key="item.id" :entry="item" />
       </div>
     </section>

@@ -29,7 +29,7 @@ export default defineNuxtConfig({
     head: {
       title: 'Cadence',
       meta: [
-        { name: 'theme-color', content: '#0F1117' },
+        { name: 'theme-color', content: '#302532' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' },
       ],
     },
@@ -41,8 +41,8 @@ export default defineNuxtConfig({
       name: 'Cadence',
       short_name: 'Cadence',
       description: 'Remise en forme douce et adaptée au dos, synchronisée au rythme de ta musique.',
-      theme_color: '#0F1117',
-      background_color: '#0F1117',
+      theme_color: '#302532',
+      background_color: '#302532',
       display: 'standalone',
       orientation: 'portrait',
     },

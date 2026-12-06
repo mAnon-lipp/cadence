@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Sparkles, Play, Plus, Footprints, HeartHandshake } from '@lucide/vue';
+import { Plus, Footprints } from '@lucide/vue';
 import type { EnergyMode, BackState, BackFeeling } from '~/composables/useCadenceStore';
 
 const router = useRouter();
@@ -70,67 +70,61 @@ const handleSaveDiary = async () => {
 </script>
 
 <template>
-  <div class="space-y-6">
-    <!-- Header & Indicateur bienveillant -->
-    <header class="space-y-1">
-      <p class="text-xs uppercase tracking-widest text-slate-400">Bonsoir Manon</p>
-      <h1 class="text-2xl font-bold text-white tracking-tight">À ton rythme ce soir</h1>
-
-      <div
-        v-if="monthlyStats.relievedCount > 0"
-        class="inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-full bg-[var(--accent-soft)]/10 border border-[var(--accent-soft)]/25 text-xs text-[var(--accent-soft)]"
-      >
-        <HeartHandshake class="w-3.5 h-3.5" />
-        <span>Dos soulagé {{ monthlyStats.relievedCount }} fois ce mois-ci</span>
-      </div>
+  <div class="flex min-h-[calc(100dvh-11.5rem)] flex-col">
+    <header class="space-y-2">
+      <h1 class="text-[2.4rem] font-normal leading-tight tracking-tight text-[var(--text-primary)]">Bonsoir Manon</h1>
+      <p class="text-sm leading-relaxed text-[var(--accent-soft)]">
+        Ton dos s'est senti soulagé {{ monthlyStats.relievedCount }} fois ce mois-ci
+      </p>
     </header>
 
-    <!-- Carte Intelligente (Suggestion contextuelle) -->
-    <UiAppCard highlight class="space-y-3">
-      <div class="flex items-start justify-between gap-3">
-        <div class="space-y-1">
-          <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--accent-primary)]">
-            <Sparkles class="w-3.5 h-3.5" />
-            Suggestion adaptée
-          </span>
-          <h2 class="text-base font-semibold text-white">{{ smartSuggestion.title }}</h2>
-          <p class="text-xs text-slate-300 leading-relaxed">{{ smartSuggestion.subtitle }}</p>
+    <section class="mt-12 space-y-2">
+      <p class="text-sm text-[var(--text-muted)]">Ce soir</p>
+      <h2 class="text-[1.65rem] font-normal leading-snug text-[var(--text-primary)]">{{ smartSuggestion.title }}</h2>
+      <p class="text-sm leading-relaxed text-[var(--text-muted)]">{{ smartSuggestion.subtitle }}</p>
+    </section>
+
+    <section class="mt-10 space-y-5">
+      <div class="space-y-3">
+        <label class="block text-sm text-[var(--text-muted)]">Mon énergie</label>
+        <div class="flex gap-6">
+          <button
+            v-for="option in energyOptions"
+            :key="option.value"
+            type="button"
+            class="border-b-2 pb-2 text-sm transition-colors"
+            :class="selectedEnergy === option.value ? 'border-[var(--accent-primary)] font-medium text-[var(--accent-primary)]' : 'border-transparent text-[var(--text-muted)]'"
+            @click="selectedEnergy = option.value as EnergyMode"
+          >
+            {{ option.label }}
+          </button>
         </div>
       </div>
-
-      <UiAppButton
-        variant="secondary"
-        block
-        @click="handleStartSession(smartSuggestion.mode, smartSuggestion.backState)"
-      >
-        <Play class="w-4 h-4 fill-current" />
-        <span>Lancer cette suggestion</span>
-      </UiAppButton>
-    </UiAppCard>
-
-    <!-- Check-in du soir -->
-    <section class="space-y-4">
-      <div class="space-y-2">
-        <label class="text-xs font-medium text-slate-300">Ton énergie disponible</label>
-        <UiPillSelector v-model="selectedEnergy" :options="energyOptions" />
-      </div>
-
-      <div class="space-y-2">
-        <label class="text-xs font-medium text-slate-300">L'état de ton dos ce soir</label>
-        <UiPillSelector v-model="selectedBack" :options="backOptions" />
+      <div class="space-y-3">
+        <label class="block text-sm text-[var(--text-muted)]">Mon dos ce soir</label>
+        <div class="flex gap-6">
+          <button
+            v-for="option in backOptions"
+            :key="option.value"
+            type="button"
+            class="border-b-2 pb-2 text-sm transition-colors"
+            :class="selectedBack === option.value ? 'border-[var(--accent-primary)] font-medium text-[var(--accent-primary)]' : 'border-transparent text-[var(--text-muted)]'"
+            @click="selectedBack = option.value as BackState"
+          >
+            {{ option.label }}
+          </button>
+        </div>
       </div>
     </section>
 
-    <!-- Actions principales -->
-    <div class="space-y-2.5 pt-1">
-      <UiAppButton variant="primary" block @click="handleStartSession()">
-        <Play class="w-4 h-4 fill-current" />
-        <span>Lancer ma séance sur mesure</span>
+    <div class="mt-auto space-y-3 pt-10">
+      <UiAppButton variant="primary" block class="!rounded-full !py-4 !text-base !font-normal" @click="handleStartSession()">
+        <span>Lancer ma séance adaptée</span>
       </UiAppButton>
 
-      <UiAppButton variant="ghost" block @click="isDiaryModalOpen = true">
+      <UiAppButton variant="ghost" block class="!text-[var(--text-muted)] !text-sm" @click="isDiaryModalOpen = true">
         <Plus class="w-4 h-4" />
-        <span>Noter une sortie (marche, run...)</span>
+        <span>Noter une sortie</span>
       </UiAppButton>
     </div>
 

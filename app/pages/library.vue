@@ -1,13 +1,10 @@
 <script setup lang="ts">
 import {
   Plus,
-  ShieldCheck,
   ExternalLink,
-  Music2,
   Sparkles,
   Check,
   Loader2,
-  ChevronDown,
   Wand2,
 } from '@lucide/vue';
 import type { ExerciseCategory, BackSafety } from '~/data/exercises';
@@ -28,12 +25,12 @@ const activeFilter = ref<'all' | ExerciseCategory>('all');
 const expandedId = ref<string | null>(null);
 const isEnriching = ref(false);
 
-const filterOptions = [
+const filterOptions: Array<{ value: 'all' | ExerciseCategory; label: string }> = [
   { value: 'all', label: 'Tous' },
-  { value: 'decompression', label: 'Dos doux' },
+  { value: 'decompression', label: 'Décompression' },
   { value: 'mobilite', label: 'Mobilité' },
+  { value: 'renfo', label: 'Renfo doux' },
   { value: 'souplesse', label: 'Souplesse' },
-  { value: 'renfo', label: 'Renfo' },
   { value: 'inspi', label: 'Mes inspis' },
 ];
 
@@ -165,57 +162,22 @@ const resetAndCloseModal = () => {
 </script>
 
 <template>
-  <div class="space-y-5">
-    <header class="flex items-start justify-between gap-3">
-      <div class="space-y-1">
-        <p class="text-xs uppercase tracking-widest text-slate-400">Mouvements & Inspis</p>
-        <h1 class="text-2xl font-bold text-white tracking-tight">Bibliothèque</h1>
-      </div>
-
-      <UiAppButton variant="primary" class="!px-3.5 !py-2 text-xs" @click="isModalOpen = true">
-        <Plus class="w-4 h-4" />
-        <span>Inspi</span>
-      </UiAppButton>
+  <div class="space-y-7 pb-20">
+    <header>
+      <h1 class="text-[2.4rem] font-normal leading-tight tracking-tight text-[var(--text-primary)]">Bibliothèque</h1>
     </header>
 
-    <!-- Bandeau d'enrichissement IA si des exercices n'ont pas encore leurs 3 repères détaillés -->
-    <UiAppCard
-      v-if="hasUnenrichedExercises"
-      highlight
-      class="flex items-center justify-between gap-3 !p-3.5"
-    >
-    <p v-if="enrichError" class="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/20 rounded-xl p-3">
-        {{ enrichError }}
-    </p>
-      <div class="space-y-0.5">
-        <p class="text-xs font-semibold text-white">Postures détaillées disponibles</p>
-        <p class="text-[11px] text-slate-300">
-          Génère les 3 repères précis (installation, souffle, dos) pour tes mouvements.
-        </p>
-      </div>
-      <UiAppButton
-        variant="secondary"
-        class="!px-3 !py-2 text-xs shrink-0"
-        :disabled="isEnriching"
-        @click="handleEnrichAll"
-      >
-        <Loader2 v-if="isEnriching" class="w-3.5 h-3.5 animate-spin" />
-        <Wand2 v-else class="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-        <span>{{ isEnriching ? 'En cours...' : 'Détailler' }}</span>
-      </UiAppButton>
-    </UiAppCard>
-
     <!-- Filtres horizontaux -->
-    <div class="flex gap-2 overflow-x-auto pb-1">
+    <div class="-mx-1 flex gap-6 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
       <button
         v-for="f in filterOptions"
         :key="f.value"
-        @click="activeFilter = f.value as any"
-        class="px-3.5 py-2 rounded-full text-xs font-medium whitespace-nowrap border transition-colors"
+        @click="activeFilter = f.value"
+        class="shrink-0 border-b-2 px-0.5 pb-3 text-sm font-medium whitespace-nowrap transition-colors"
         :class="
           activeFilter === f.value
-            ? 'bg-[var(--accent-primary)]/15 border-[var(--accent-primary)] text-white'
-            : 'bg-[var(--bg-slate)] border-white/5 text-slate-400'
+            ? 'border-[var(--accent-primary)] text-[var(--accent-primary)]'
+            : 'border-transparent text-[var(--text-muted)]'
         "
       >
         {{ f.label }}
@@ -223,45 +185,35 @@ const resetAndCloseModal = () => {
     </div>
 
     <!-- Liste des exercices -->
-    <div class="space-y-3">
-      <UiAppCard
+    <div>
+      <article
         v-for="ex in filteredExercises"
         :key="ex.id"
-        class="space-y-2.5 transition-colors"
+        class="border-t border-white/10 py-5 transition-colors"
       >
         <div
-          class="flex items-start justify-between gap-2 cursor-pointer"
+          class="flex items-center justify-between gap-3 cursor-pointer"
           @click="toggleExpand(ex.id)"
         >
-          <h2 class="text-sm font-semibold text-white">{{ ex.name }}</h2>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <span
-              class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium"
-              :class="
-                ex.backSafety === 'safe'
-                  ? 'bg-[var(--accent-soft)]/15 text-[var(--accent-soft)]'
-                  : 'bg-amber-500/15 text-amber-300'
-              "
-            >
-              <ShieldCheck class="w-3 h-3" />
-              {{ ex.backSafety === 'safe' ? '100 % Safe' : 'Dos modéré' }}
-            </span>
-
-            <ChevronDown
-              v-if="ex.steps?.length"
-              class="w-4 h-4 text-slate-400 transition-transform duration-200"
-              :class="expandedId === ex.id ? 'rotate-180 text-white' : ''"
-            />
-          </div>
+          <h2 class="text-base font-normal text-[var(--text-primary)]">{{ ex.name }}</h2>
+          <span
+            class="shrink-0 text-xs"
+            :class="ex.backSafety === 'safe' ? 'text-[var(--accent-soft)]' : 'text-[var(--accent-primary)]'"
+          >
+            {{ ex.backSafety === 'safe' ? '100 % safe' : 'Dos modéré' }}
+          </span>
         </div>
 
-        <p class="text-xs text-slate-300 leading-relaxed">{{ ex.cue }}</p>
+        <p class="mt-1 text-sm text-[var(--text-muted)]">
+          {{ ex.idealBpmRange[0] }}–{{ ex.idealBpmRange[1] }} BPM
+        </p>
 
         <!-- Fiche posture détaillée (Accordéon) -->
         <div
-          v-if="expandedId === ex.id && ex.steps?.length"
-          class="pt-2 mt-1 border-t border-white/10 space-y-2.5"
+          v-if="expandedId === ex.id"
+          class="mt-3 space-y-2.5 border-t border-white/10 pt-3"
         >
+          <p class="text-sm leading-relaxed text-[var(--text-muted)]">{{ ex.cue }}</p>
           <div
             v-for="(step, idx) in ex.steps"
             :key="idx"
@@ -281,25 +233,8 @@ const resetAndCloseModal = () => {
           </div>
         </div>
 
-        <div class="flex items-center justify-between pt-1 text-[11px] text-slate-400">
-          <div class="flex items-center gap-3">
-            <span class="inline-flex items-center gap-1">
-              <Music2 class="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-              {{ ex.idealBpmRange[0] }}-{{ ex.idealBpmRange[1] }} BPM
-            </span>
-
-            <button
-              v-if="ex.steps?.length"
-              type="button"
-              @click="toggleExpand(ex.id)"
-              class="text-slate-300 hover:text-white underline underline-offset-2"
-            >
-              {{ expandedId === ex.id ? 'Masquer détails' : 'Voir la posture' }}
-            </button>
-          </div>
-
+        <div v-if="ex.sourceUrl" class="mt-2 flex items-center justify-end text-xs text-[var(--text-muted)]">
           <a
-            v-if="ex.sourceUrl"
             :href="ex.sourceUrl"
             target="_blank"
             rel="noopener noreferrer"
@@ -309,8 +244,42 @@ const resetAndCloseModal = () => {
             <ExternalLink class="w-3 h-3" />
           </a>
         </div>
-      </UiAppCard>
+      </article>
     </div>
+
+    <!-- Bandeau d'enrichissement IA si des exercices n'ont pas encore leurs 3 repères détaillés -->
+    <UiAppCard
+      v-if="hasUnenrichedExercises"
+      highlight
+      class="flex items-center justify-between gap-3 !rounded-2xl !p-3.5"
+    >
+      <div class="min-w-0 space-y-0.5">
+        <p class="text-xs font-semibold text-white">Postures détaillées disponibles</p>
+        <p class="text-[11px] text-slate-300">
+          Génère les 3 repères précis (installation, souffle, dos) pour tes mouvements.
+        </p>
+        <p v-if="enrichError" class="text-xs text-rose-400">{{ enrichError }}</p>
+      </div>
+      <UiAppButton
+        variant="secondary"
+        class="!px-3 !py-2 text-xs shrink-0"
+        :disabled="isEnriching"
+        @click="handleEnrichAll"
+      >
+        <Loader2 v-if="isEnriching" class="w-3.5 h-3.5 animate-spin" />
+        <Wand2 v-else class="w-3.5 h-3.5 text-[var(--accent-primary)]" />
+        <span>{{ isEnriching ? 'En cours...' : 'Détailler' }}</span>
+      </UiAppButton>
+    </UiAppCard>
+
+    <UiAppButton
+      variant="primary"
+      class="fixed bottom-[calc(6rem+env(safe-area-inset-bottom))] right-6 z-30 !rounded-full !px-6 !py-4 !text-base !font-normal shadow-lg"
+      @click="isModalOpen = true"
+    >
+      <Plus class="w-4 h-4" />
+      <span>Ajouter une inspi</span>
+    </UiAppButton>
 
     <!-- Modale "+ Ajouter une inspi" -->
     <UiAppModal :open="isModalOpen" title="Importer une inspi" @close="resetAndCloseModal">

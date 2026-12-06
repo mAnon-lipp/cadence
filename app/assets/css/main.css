@@ -3,14 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --bg-night: #0f1117;
-  --bg-slate: #1b1e2b;
-  --accent-primary: #f59e0b;
-  --accent-soft: #6ee7b7;
+  --bg-night: #302532;
+  --bg-slate: #463847;
+  --accent-primary: #f5c5a6;
+  --accent-soft: #bfd2b8;
+  --text-primary: #f6eeeb;
+  --text-muted: #b7aab8;
+}
+
+html {
+  min-height: 100%;
+  background: var(--bg-night);
 }
 
 body {
-  background-color: var(--bg-night);
-  color: #f8fafc;
+  min-height: 100vh;
+  background: linear-gradient(180deg, #2c2330 0%, #382a38 100%);
+  color: var(--text-primary);
+  -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a,
+input {
   -webkit-tap-highlight-color: transparent;
 }

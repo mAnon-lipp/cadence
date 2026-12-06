@@ -21,9 +21,9 @@ export function useBpmEngine(bpm: Ref<number>) {
   };
 
   const phaseLabel = computed(() => {
-    if (currentPhase.value === 'up') return 'Monter / Inspirer';
+    if (currentPhase.value === 'up') return 'Monter';
     if (currentPhase.value === 'hold') return 'Tenir';
-    return 'Relâcher / Expirer';
+    return 'Relâcher';
   });
 
   const startExercise = (exercise: Exercise, onComplete: () => void) => {
